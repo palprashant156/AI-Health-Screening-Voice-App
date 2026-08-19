@@ -1,6 +1,5 @@
 const { GoogleGenerativeAI } = require('@google/generative-ai');
 
-// Initialize Gemini API
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
 
 const SYSTEM_PROMPT = `You are a friendly, professional AI health assistant conducting a basic health screening intake call. 
@@ -10,7 +9,6 @@ Do not read a script. Adapt to what the user says.
 If the user speaks Hindi, reply in Hindi. If English, reply in English. You can switch dynamically.
 Start by greeting the user and asking for their name or how you can help them today.`;
 
-// We'll manage the chat session per connection
 function createChatSession() {
     const model = genAI.getGenerativeModel({ 
         model: 'gemini-3.6-flash',
@@ -19,10 +17,25 @@ function createChatSession() {
     return model.startChat({ history: [] });
 }
 
-// Send a text message to Gemini and get a text response
+async function withRetry(fn, retries = 3, delayMs = 2000) {
+    for (let i = 0; i < retries; i++) {
+        try {
+            return await fn();
+        } catch (err) {
+            if (err.status === 503 && i < retries - 1) {
+                console.log(`Retrying in ${delayMs}ms... (attempt ${i + 1})`);
+                await new Promise(r => setTimeout(r, delayMs));
+                delayMs *= 2;
+            } else {
+                throw err;
+            }
+        }
+    }
+}
+
 async function generateTextChatResponse(chatSession, text) {
     try {
-        const result = await chatSession.sendMessage(text);
+        const result = await withRetry(() => chatSession.sendMessage(text));
         return result.response.text();
     } catch (error) {
         console.error('Error in generateTextChatResponse:', error);

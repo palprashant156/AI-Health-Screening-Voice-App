@@ -1,5 +1,5 @@
 import React from 'react';
-import { FileText, AlertTriangle, CheckCircle, Clock, Thermometer, UserPlus } from 'lucide-react';
+import { FileText, AlertTriangle, CheckCircle, Clock, Thermometer, UserPlus, Activity } from 'lucide-react';
 
 export default function ReportScreen({ report, onStartNewCall }) {
     if (!report) {
@@ -21,7 +21,6 @@ export default function ReportScreen({ report, onStartNewCall }) {
     return (
         <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
             
-            {/* Header */}
             <div className="bg-blue-600 p-6 text-white flex items-center justify-between">
                 <div className="flex items-center space-x-3">
                     <FileText size={28} />
@@ -30,10 +29,8 @@ export default function ReportScreen({ report, onStartNewCall }) {
                 <div className="text-blue-200 text-sm font-medium">AI Generated</div>
             </div>
 
-            {/* Content */}
             <div className="p-8 space-y-8">
                 
-                {/* Summary Section */}
                 <div className="bg-blue-50 border-l-4 border-blue-500 p-4 rounded-r-lg">
                     <p className="text-slate-800 font-medium text-lg leading-relaxed">
                         {report.summary}
@@ -42,7 +39,6 @@ export default function ReportScreen({ report, onStartNewCall }) {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                     
-                    {/* Main Concern */}
                     <div>
                         <h3 className="flex items-center text-slate-500 font-semibold mb-2 uppercase text-sm tracking-wider">
                             <CheckCircle size={16} className="mr-2" /> Main Concern
@@ -52,7 +48,6 @@ export default function ReportScreen({ report, onStartNewCall }) {
                         </p>
                     </div>
 
-                    {/* Duration & Severity */}
                     <div className="grid grid-cols-2 gap-4">
                         <div>
                             <h3 className="flex items-center text-slate-500 font-semibold mb-2 uppercase text-sm tracking-wider">
@@ -73,7 +68,6 @@ export default function ReportScreen({ report, onStartNewCall }) {
                     </div>
                 </div>
 
-                {/* Symptoms */}
                 <div>
                     <h3 className="flex items-center text-slate-500 font-semibold mb-3 uppercase text-sm tracking-wider">
                         <Activity size={16} className="mr-2" /> Reported Symptoms
@@ -91,7 +85,6 @@ export default function ReportScreen({ report, onStartNewCall }) {
                     </div>
                 </div>
 
-                {/* Follow-up Flags */}
                 {report.followUpFlags && report.followUpFlags.length > 0 && report.followUpFlags[0] !== 'None' && report.followUpFlags[0] !== 'Not provided' && (
                     <div className="bg-rose-50 rounded-xl p-5 border border-rose-100">
                         <h3 className="flex items-center text-rose-800 font-semibold mb-3 uppercase text-sm tracking-wider">
@@ -106,7 +99,6 @@ export default function ReportScreen({ report, onStartNewCall }) {
                 )}
             </div>
 
-            {/* Footer */}
             <div className="bg-slate-50 p-6 border-t border-slate-100 flex justify-end">
                 <button 
                     onClick={onStartNewCall}

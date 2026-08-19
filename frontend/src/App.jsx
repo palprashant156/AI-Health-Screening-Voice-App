@@ -4,7 +4,7 @@ import ReportScreen from './components/ReportScreen';
 import { Stethoscope } from 'lucide-react';
 
 function App() {
-  const [appState, setAppState] = useState('IDLE'); // IDLE, IN_CALL, REPORT
+  const [appState, setAppState] = useState('IDLE');
   const [reportData, setReportData] = useState(null);
 
   const startCall = () => {
@@ -23,7 +23,6 @@ function App() {
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 font-sans">
-      {/* Header */}
       <header className="bg-white shadow-sm sticky top-0 z-10">
         <div className="max-w-4xl mx-auto px-4 h-16 flex items-center justify-between">
           <div className="flex items-center space-x-2 text-blue-600">
@@ -33,7 +32,6 @@ function App() {
         </div>
       </header>
 
-      {/* Main Content */}
       <main className="max-w-4xl mx-auto p-4 py-8">
         {appState === 'IDLE' && (
           <div className="flex flex-col items-center justify-center py-20 text-center space-y-6">
